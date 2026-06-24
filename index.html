@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08090d">
+    <title>Prism — Audio Visualizer</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <canvas id="visualizer" aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Prism home">
+        <span class="brand-mark"></span>
+        <span>PRISM</span>
+      </a>
+      <div class="top-actions">
+        <span class="local-badge"><span></span> Local only</span>
+        <button class="icon-button" id="fullscreenButton" title="Toggle fullscreen" aria-label="Toggle fullscreen">
+          <svg viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5m13 5h5v-5"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="empty-state" id="emptyState">
+        <div class="eyebrow"><span></span> WebGL audio experience</div>
+        <h1>Make sound<br><em>visible.</em></h1>
+        <p>Drop in an audio track and watch every frequency take shape. Your files never leave this device.</p>
+        <label class="upload-button" for="audioInput">
+          <span>Choose audio file</span>
+          <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 14v5h14v-5"/></svg>
+        </label>
+        <input id="audioInput" type="file" accept="audio/*,.mp3" hidden>
+        <span class="drop-hint">or drop an MP3 anywhere</span>
+      </section>
+
+      <aside class="style-panel" id="stylePanel" aria-label="Visual style">
+        <span class="panel-label">Visual form</span>
+        <button class="style-option active" data-style="halo">
+          <span class="style-number">01</span>
+          <span>Halo</span>
+        </button>
+        <button class="style-option" data-style="pulse">
+          <span class="style-number">02</span>
+          <span>Pulse</span>
+        </button>
+        <button class="style-option" data-style="void">
+          <span class="style-number">03</span>
+          <span>Void</span>
+        </button>
+      </aside>
+    </main>
+
+    <div class="drop-overlay" id="dropOverlay">
+      <div>
+        <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 14v5h14v-5"/></svg>
+        <strong>Drop to visualize</strong>
+        <span>MP3, WAV, M4A, or OGG</span>
+      </div>
+    </div>
+
+    <footer class="player" id="player">
+      <div class="track-info">
+        <div class="album-art"><span></span></div>
+        <div class="track-copy">
+          <strong id="trackName">No track selected</strong>
+          <span id="trackMeta">Choose a local audio file</span>
+        </div>
+      </div>
+
+      <div class="transport">
+        <button class="play-button" id="playButton" aria-label="Play">
+          <svg class="play-icon" viewBox="0 0 24 24"><path d="m9 6 9 6-9 6Z"/></svg>
+          <svg class="pause-icon" viewBox="0 0 24 24"><path d="M9 7v10m6-10v10"/></svg>
+        </button>
+        <span class="time" id="currentTime">0:00</span>
+        <div class="seek-wrap">
+          <input id="seekBar" type="range" min="0" max="100" value="0" step="0.01" aria-label="Seek">
+          <div class="frequency-line" id="frequencyLine"></div>
+        </div>
+        <span class="time" id="duration">0:00</span>
+      </div>
+
+      <div class="player-actions">
+        <button class="icon-button" id="muteButton" title="Mute" aria-label="Mute">
+          <svg viewBox="0 0 24 24"><path d="M5 10v4h4l5 4V6l-5 4H5Zm12-1c1.5 1.7 1.5 4.3 0 6"/></svg>
+        </button>
+        <input id="volumeBar" class="volume" type="range" min="0" max="1" value="0.8" step="0.01" aria-label="Volume">
+        <label class="icon-button add-button" for="audioInput" title="Choose another track" aria-label="Choose another track">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </label>
+      </div>
+    </footer>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
